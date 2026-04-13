@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - Hi-Tech</title>
+    <style>
+        body { background: #0b0e14; color: #e0e0e0; font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: #161b22; padding: 2rem; border-radius: 15px; width: 350px; border-top: 4px solid #00d2ff; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        h3 { margin-top: 0; color: #00d2ff; font-weight: 300; letter-spacing: 1px; }
+        input { width: 100%; padding: 12px; margin: 10px 0; background: #0d1117; border: 1px solid #30363d; color: white; border-radius: 5px; box-sizing: border-box; transition: 0.3s; }
+        input:focus { border-color: #00d2ff; outline: none; box-shadow: 0 0 5px rgba(0, 210, 255, 0.3); }
+        input:invalid { border-color: #f85149; } /* Realce para campo vazio ao tentar enviar */
+        .btn-group { display: flex; justify-content: space-between; margin-top: 20px; }
+        .btn { padding: 10px 20px; text-decoration: none; border-radius: 5px; font-size: 14px; font-weight: bold; transition: 0.3s; }
+        .primary { background: #00d2ff; color: #0b0e14; border: none; cursor: pointer; }
+        .primary:hover { background: #3a7bd5; }
+        .secondary { border: 1px solid #30363d; color: #8b949e; }
+        
+        .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0b0e14; z-index: 999; flex-direction: column; justify-content: center; align-items: center; }
+        .loader { width: 50px; height: 50px; border: 3px solid rgba(0, 210, 255, 0.1); border-top: 3px solid #00d2ff; border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .msg-erro { color: #f85149; font-size: 12px; display: none; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div id="loading" class="overlay">
+        <div class="loader"></div>
+        <p style="margin-top: 15px; color: #00d2ff; font-family: monospace;">VERIFICANDO_CREDENCIAIS...</p>
+    </div>
+
+    <div class="card">
+        <h3>Identificação</h3>
+        <form id="meuForm">
+            <input type="text" id="nome" placeholder="Nome Completo" required>
+            <input type="email" id="email" placeholder="E-mail" required>
+            <input type="tel" id="tel" placeholder="Telefone" required>
+            <p id="erro" class="msg-erro">Preencha todos os campos para prosseguir.</p>
+            <div class="btn-group">
+                <a href="index.html" class="btn secondary">VOLTAR</a>
+                <button type="button" onclick="validarERecarregar()" class="btn primary">PRÓXIMO</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function validarERecarregar() {
+            const nome = document.getElementById('nome').value;
+            const email = document.getElementById('email').value;
+            const tel = document.getElementById('tel').value;
+            const erroMsg = document.getElementById('erro');
+
+            // Verifica se os campos estão vazios
+            if (nome === "" || email === "" || tel === "") {
+                erroMsg.style.display = "block";
+            } else {
+                erroMsg.style.display = "none";
+                document.getElementById('loading').style.display = 'flex';
+                
+                setTimeout(() => {
+                    window.location.href = 'suporte.html';
+                }, 2000);
+            }
+        }
+    </script>
+</body>
+</html>
