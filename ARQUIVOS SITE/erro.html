@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>SYSTEM_FAILURE</title>
+    <style>
+        body { background: #0b0e14; color: #ff4b2b; font-family: monospace; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; margin: 0; overflow: hidden; }
+        .glitch { font-size: 5rem; font-weight: bold; text-transform: uppercase; position: relative; text-shadow: 0.05em 0 0 #00fffc, -0.03em -0.04em 0 #fc00ff, 0.025em 0.04em 0 #fffc00; animation: glitch 725ms infinite; }
+        @keyframes glitch {
+            0% { text-shadow: 0.05em 0 0 #00fffc, -0.03em -0.04em 0 #fc00ff, 0.025em 0.04em 0 #fffc00; }
+            15% { text-shadow: 0.05em 0 0 #00fffc, -0.03em -0.04em 0 #fc00ff, 0.025em 0.04em 0 #fffc00; }
+            16% { text-shadow: -0.05em -0.025em 0 #00fffc, 0.025em 0.035em 0 #fc00ff, -0.05em -0.05em 0 #fffc00; }
+            100% { text-shadow: -0.025em 0 0 #00fffc, -0.025em -0.0125em 0 #fc00ff, -0.025em -0.05em 0 #fffc00; }
+        }
+        .container { text-align: center; border: 2px solid #ff4b2b; padding: 2rem; background: rgba(255, 75, 43, 0.05); }
+        .code { background: #ff4b2b; color: #0b0e14; padding: 5px 10px; font-weight: bold; }
+        .btn { margin-top: 20px; color: #ff4b2b; text-decoration: none; border: 1px solid #ff4b2b; padding: 10px 20px; display: inline-block; transition: 0.3s; }
+        .btn:hover { background: #ff4b2b; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="glitch">ERROR_404</h1>
+        <p>CONEXÃO COM A NUVEM INTERROMPIDA</p>
+        <p class="code">STATUS: SYN_RECV_FAILED</p>
+        <a href="index.html" class="btn">REINICIAR NÚCLEO</a>
+    </div>
+</body>
+</html>
